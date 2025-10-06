@@ -1,0 +1,236 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <title>Amazon - Payment</title>
+  <style>
+    * {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+      font-family: Arial, sans-serif;
+    }
+
+    body {
+      background-color: #fff;
+    }
+
+    header {
+      background-color: #000;
+      color: white;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      padding: 10px 20px;
+      flex-wrap: wrap;
+    }
+
+    .logo img {
+      height: 80px;
+    }
+
+    .site-title {
+      font-size: 28px;
+      font-weight: bold;
+    }
+
+    .nav-right {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      flex-wrap: wrap;
+    }
+
+    .nav-right button {
+      padding: 6px 10px;
+      border: none;
+      background-color: #f4f4f4;
+      color: #232f3e;
+      border-radius: 4px;
+      cursor: pointer;
+    }
+
+    .payment-container {
+      max-width: 1000px;
+      margin: 40px auto;
+      padding: 20px;
+    }
+
+    .section-title {
+      font-size: 22px;
+      color: #232f3e;
+      margin-bottom: 15px;
+      border-bottom: 2px solid #ccc;
+      padding-bottom: 5px;
+    }
+
+    form {
+      margin-bottom: 30px;
+    }
+
+    label {
+      display: block;
+      margin: 10px 0 5px;
+      color: #333;
+    }
+
+    input, select {
+      width: 100%;
+      padding: 10px;
+      margin-bottom: 15px;
+      border: 1px solid #ccc;
+      border-radius: 4px;
+    }
+
+    .form-group {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 20px;
+    }
+
+    .order-summary {
+      background-color: #f6f6f6;
+      padding: 20px;
+      border-radius: 6px;
+      border: 1px solid #ddd;
+    }
+
+    .order-summary h3 {
+      font-size: 18px;
+      margin-bottom: 10px;
+    }
+
+    .order-summary p {
+      margin: 5px 0;
+      font-size: 14px;
+    }
+
+    .total-amount {
+      font-weight: bold;
+      font-size: 18px;
+      margin-top: 10px;
+      color: #b12704;
+    }
+
+    .place-order-button {
+      margin-top: 30px;
+      text-align: right;
+    }
+
+    .place-order-button button {
+      padding: 12px 24px;
+      background-color: #ffd814;
+      border: 1px solid #fcd200;
+      color: #0f1111;
+      font-weight: bold;
+      font-size: 16px;
+      border-radius: 8px;
+      cursor: pointer;
+      transition: background-color 0.3s ease;
+    }
+
+    .place-order-button button:hover {
+      background-color: #f7ca00;
+    }
+
+    footer {
+      text-align: center;
+      padding: 20px;
+      background-color: #f3f3f3;
+      font-size: 14px;
+      margin-top: 40px;
+    }
+
+    footer a {
+      text-decoration: none;
+      color: #232f3e;
+      margin: 0 10px;
+    }
+  </style>
+</head>
+<body>
+
+  <!-- Header -->
+  <header>
+    <div class="logo">
+      <img src="amazon_logo.png" alt="Amazon Logo" />
+    </div>
+    <div class="site-title">AMAZON</div>
+    <div class="nav-right">
+      <a href="home.html"><button>Home</button></a>
+      <a href="cart.html"><button>Cart</button></a>
+      <a href="dashboard.html"><button>Dashboard</button></a>
+      <a href="contact.html"><button>Contact</button></a>
+    </div>
+  </header>
+
+  <!-- Payment Section -->
+  <div class="payment-container">
+
+    <!-- Shipping Address -->
+    <div class="section-title">1. Shipping Address</div>
+    <form>
+      <label for="fullname">Full Name</label>
+      <input type="text" id="fullname" placeholder="Enter your full name">
+
+      <label for="address">Address</label>
+      <input type="text" id="address" placeholder="Street address, P.O. box, company name, etc.">
+
+      <div class="form-group">
+        <div>
+          <label for="city">City</label>
+          <input type="text" id="city">
+        </div>
+        <div>
+          <label for="state">State</label>
+          <input type="text" id="state">
+        </div>
+      </div>
+
+      <label for="zip">Zip Code</label>
+      <input type="text" id="zip">
+    </form>
+
+    <!-- Payment Method -->
+    <div class="section-title">2. Payment Method</div>
+    <form>
+      <label for="card">Card Number</label>
+      <input type="text" id="card" placeholder="xxxx-xxxx-xxxx-xxxx">
+
+      <div class="form-group">
+        <div>
+          <label for="expiry">Expiry Date</label>
+          <input type="text" id="expiry" placeholder="MM/YY">
+        </div>
+        <div>
+          <label for="cvv">CVV</label>
+          <input type="text" id="cvv" placeholder="3-digit code">
+        </div>
+      </div>
+    </form>
+
+    <!-- Order Summary -->
+    <div class="section-title">3. Order Summary</div>
+    <div class="order-summary">
+      <h3>Items:</h3>
+      <p>Wireless Headphones - ₹1,499.00</p>
+      <p>Smart Watch - ₹2,999.00</p>
+      <div class="total-amount">Total: ₹4,498.00</div>
+    </div>
+
+    <!-- Place Order Button -->
+    <div class="place-order-button">
+      <button><a href="http://127.0.0.1:3000/HTML/Amazon/order_confirm%20html" style="text-decoration: none;">Place Your Order</a></button>
+    </div>
+  </div>
+
+  <!-- Footer -->
+  <footer>
+    <a href="#">Conditions of Use</a> |
+    <a href="#">Privacy Notice</a> |
+    <a href="#">Help</a><br>
+    <p>© 1996–2025, Amazon.com, Inc. or its affiliates</p>
+  </footer>
+
+</body>
+</html>

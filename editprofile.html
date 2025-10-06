@@ -1,0 +1,199 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <title>Edit Profile - Amazon Dashboard</title>
+  <style>
+    * {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+      font-family: Arial, sans-serif;
+    }
+
+    body {
+      background-color: #f6f6f6;
+      display: flex;
+      flex-direction: column;
+      min-height: 100vh;
+    }
+
+    header {
+      background-color: #131921;
+      color: white;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      padding: 10px 20px;
+      flex-wrap: wrap;
+    }
+
+    .logo img {
+      height: 60px;
+    }
+
+    .site-title {
+      font-size: 24px;
+      font-weight: bold;
+    }
+
+   .nav-right {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      flex-wrap: wrap;
+    }
+
+    .nav-right button {
+      padding: 6px 10px;
+      border: none;
+      background-color: #f4f4f4;
+      color: #232f3e;
+      border-radius: 4px;
+      cursor: pointer;
+      transition: background-color 0.3s;
+    }
+
+    .nav-right button:hover {
+      background-color: #ddd;
+    }
+
+    main {
+      flex: 1;
+      padding: 30px 20px;
+      max-width: 600px;
+      margin: auto;
+    }
+
+    h1 {
+      color: #232f3e;
+      text-align: center;
+      margin-bottom: 30px;
+    }
+
+    .form-card {
+      background-color: white;
+      width: 500px;
+      padding: 25px;
+      border-radius: 8px;
+      box-shadow: 0 2px 5px rgba(0,0,0,0.05);
+      border: 1px solid #ddd;
+    }
+
+    .form-group {
+      margin-bottom: 15px;
+    }
+
+    label {
+      display: block;
+      margin-bottom: 6px;
+      font-weight: bold;
+      color: #232f3e;
+    }
+
+    input[type="text"],
+    input[type="email"],
+    input[type="date"],
+    textarea {
+      width: 100%;
+      padding: 10px;
+      border: 1px solid #ccc;
+      border-radius: 4px;
+      font-size: 14px;
+    }
+
+    textarea {
+      resize: vertical;
+    }
+
+    .submit-btn {
+      display: block;
+      width: 100%;
+      padding: 12px;
+      background-color: #febd69;
+      color: #232f3e;
+      border: none;
+      border-radius: 4px;
+      font-weight: bold;
+      cursor: pointer;
+      margin-top: 20px;
+    }
+
+    .submit-btn:hover {
+      background-color: #f3a847;
+    }
+
+    footer {
+      text-align: center;
+      padding: 20px;
+      background-color: #eaeaea;
+      font-size: 14px;
+    }
+
+    footer a {
+      text-decoration: none;
+      color: #232f3e;
+      margin: 0 10px;
+    }
+  </style>
+</head>
+<body>
+
+  <!-- Header -->
+  <header>
+    <div class="logo">
+      <img src="amazon_logo.png" alt="Amazon Logo" />
+    </div>
+    <div class="site-title">AMAZON</div>
+    <div class="nav-right">
+      <a href="dashboard.html"><button>Dashboard</button></a>
+      <a href="cart.html"><button>Cart</button></a>
+      <a href="home.html"><button>Home</button></a>
+    </div>
+  </header>
+
+  <!-- Main Content -->
+  <main>
+    <h1>Edit Your Profile</h1>
+    <div class="form-card">
+      <form action="#" method="post">
+        <div class="form-group">
+          <label for="fullname">Full Name</label>
+          <input type="text" id="fullname" name="fullname" value="Krish Sankhavara" required>
+        </div>
+
+        <div class="form-group">
+          <label for="email">Email</label>
+          <input type="email" id="email" name="email" value="krish@gmail.com" required>
+        </div>
+
+        <div class="form-group">
+          <label for="phone">Phone</label>
+          <input type="text" id="phone" name="phone" value="+91 9537734355" required>
+        </div>
+
+        <div class="form-group">
+          <label for="dob">Date of Birth</label>
+          <input type="date" id="dob" name="dob" value="2006-01-12" required>
+        </div>
+
+        <div class="form-group">
+          <label for="address">Address</label>
+          <textarea id="address" name="address" rows="3" required>123 Main Street, Rajkot, Gujarat - 360005</textarea>
+        </div>
+
+        <button type="submit" class="submit-btn">Update Profile</button>
+      </form>
+    </div>
+  </main>
+
+  <!-- Footer -->
+  <footer>
+    <a href="#">Conditions of Use</a> |
+    <a href="#">Privacy Notice</a> |
+    <a href="#">Help</a><br>
+    <p>© 1996–2025, Amazon.com, Inc. or its affiliates</p>
+  </footer>
+
+</body>
+</html>

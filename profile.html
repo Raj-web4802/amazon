@@ -1,0 +1,209 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <title>Amazon - Your Profile</title>
+  <style>
+    * {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+      font-family: Arial, sans-serif;
+    }
+
+    body {
+      background-color: #f6f6f6;
+      display: flex;
+      flex-direction: column;
+      min-height: 100vh;
+    }
+
+    header {
+      background-color: #131921;
+      color: white;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      padding: 10px 20px;
+      flex-wrap: wrap;
+    }
+
+    .logo img {
+      height: 60px;
+    }
+
+    .site-title {
+      font-size: 28px;
+      font-weight: bold;
+    }
+
+    .nav-right {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      flex-wrap: wrap;
+    }
+
+    .nav-right button {
+      padding: 6px 10px;
+      border: none;
+      background-color: #f4f4f4;
+      color: #232f3e;
+      border-radius: 4px;
+      cursor: pointer;
+      transition: background-color 0.3s;
+    }
+
+    .nav-right button:hover {
+      background-color: #ddd;
+    }
+
+    main {
+      flex: 1;
+      padding: 30px 20px;
+      max-width: 1000px;
+      margin: auto;
+    }
+
+    h1 {
+      color: #232f3e;
+      text-align: center;
+      margin-bottom: 30px;
+    }
+
+    .profile-grid {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 30px;
+      justify-content: space-between;
+    }
+
+    .card {
+      background-color: white;
+      border: 1px solid #ddd;
+      border-radius: 8px;
+      padding: 20px;
+      flex: 1;
+      min-width: 300px;
+      box-shadow: 0 2px 5px rgba(0,0,0,0.05);
+    }
+
+    .card h2 {
+      color: #232f3e;
+      margin-bottom: 15px;
+      font-size: 20px;
+    }
+
+    .card table {
+      width: 100%;
+      border-collapse: collapse;
+    }
+
+    .card th,
+    .card td {
+      text-align: left;
+      padding: 8px 0;
+      font-size: 14px;
+    }
+
+    .card th {
+      width: 40%;
+      color: #555;
+    }
+
+    .edit-btn {
+      margin-top: 15px;
+      padding: 8px 16px;
+      background-color: #f3a847;
+      border: none;
+      border-radius: 4px;
+      cursor: pointer;
+      font-weight: bold;
+    }
+
+    .edit-btn:hover {
+      background-color: #febd69;
+    }
+
+    .preferences {
+      margin-top: 10px;
+      font-size: 14px;
+    }
+
+    .preferences li {
+      margin-bottom: 6px;
+    }
+
+    footer {
+      text-align: center;
+      padding: 20px;
+      background-color: #eaeaea;
+      font-size: 14px;
+    }
+
+    footer a {
+      text-decoration: none;
+      color: #232f3e;
+      margin: 0 10px;
+    }
+  </style>
+</head>
+<body>
+
+  <!-- Header -->
+  <header>
+    <div class="logo">
+      <img src="amazon_logo.png" alt="Amazon Logo" />
+    </div>
+    <div class="site-title">AMAZON</div>
+    <div class="nav-right">
+      <a href="dashboard.html"><button>Dashboard</button></a>
+      <a href="home.html"><button>Home</button></a>
+      <a href="review.html"><button>Review</button></a>
+    </div>
+  </header>
+
+  <!-- Main Content -->
+  <main>
+    <h1>Your Profile</h1>
+    <div class="profile-grid">
+      <!-- Personal Info -->
+      <div class="card">
+        <h2>Personal Information</h2>
+        <table>
+          <tr><th>Full Name</th><td>Krish Sankhavara</td></tr>
+          <tr><th>Email</th><td>krish123@gmail.com</td></tr>
+          <tr><th>Phone</th><td>+91 9537734355</td></tr>
+          <tr><th>Date of Birth</th><td>12-01-2006</td></tr>
+        </table>
+        <a href="editprofile.html"><button class="edit-btn">Edit Profile</button></a>
+      </div>
+
+      <!-- Address & Preferences -->
+      <div class="card">
+        <h2>Shipping Address</h2>
+        <table>
+          <tr><th>Address</th><td>123 Main Street, Rajkot, Gujarat - 360005</td></tr>
+          <tr><th>Landmark</th><td>Near City Mall</td></tr>
+          <tr><th>Alternate Phone</th><td>+91 9123456780</td></tr>
+        </table>
+        <h2 style="margin-top: 20px;">Preferences</h2>
+        <ul class="preferences">
+          <li>Language: English</li>
+          <li>Currency: INR</li>
+          <li>Newsletter: Subscribed ✅</li>
+        </ul>
+      </div>
+    </div>
+  </main>
+
+  <!-- Footer -->
+  <footer>
+    <a href="#">Conditions of Use</a> |
+    <a href="#">Privacy Notice</a> |
+    <a href="#">Help</a><br>
+    <p>© 1996–2025, Amazon.com, Inc. or its affiliates</p>
+  </footer>
+
+</body>
+</html>

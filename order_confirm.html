@@ -1,0 +1,153 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <title>Order Confirmed - Amazon</title>
+  <style>
+    * {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+      font-family: Arial, sans-serif;
+    }
+
+    body {
+      background-color: #fff;
+    }
+
+    header {
+      background-color: #000;
+      color: white;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      padding: 10px 20px;
+      flex-wrap: wrap;
+    }
+
+    .logo img {
+      height: 80px;
+    }
+
+    .site-title {
+      font-size: 28px;
+      font-weight: bold;
+    }
+
+    .nav-right {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      flex-wrap: wrap;
+    }
+
+    .nav-right button {
+      padding: 6px 10px;
+      border: none;
+      background-color: #f4f4f4;
+      color: #232f3e;
+      border-radius: 4px;
+      cursor: pointer;
+    }
+
+    .confirmation-container {
+      max-width: 800px;
+      margin: 60px auto;
+      text-align: center;
+      padding: 30px;
+      border: 1px solid #ddd;
+      border-radius: 10px;
+      background-color: #f6f6f6;
+    }
+
+    .confirmation-container h1 {
+      color: #232f3e;
+      margin-bottom: 20px;
+    }
+
+    .confirmation-container p {
+      font-size: 16px;
+      color: #444;
+      margin-bottom: 10px;
+    }
+
+    .confirmation-container .thank-you {
+      font-size: 20px;
+      font-weight: bold;
+      margin-top: 20px;
+      color: #b12704;
+    }
+
+    .return-home {
+      margin-top: 30px;
+    }
+
+    .return-home button {
+      padding: 10px 20px;
+      background-color: #ffd814;
+      border: 1px solid #fcd200;
+      color: #0f1111;
+      font-weight: bold;
+      font-size: 16px;
+      border-radius: 8px;
+      cursor: pointer;
+      transition: background-color 0.3s ease;
+    }
+
+    .return-home button:hover {
+      background-color: #f7ca00;
+    }
+
+    footer {
+      text-align: center;
+      padding: 20px;
+      background-color: #f3f3f3;
+      font-size: 14px;
+      margin-top: 40px;
+    }
+
+    footer a {
+      text-decoration: none;
+      color: #232f3e;
+      margin: 0 10px;
+    }
+  </style>
+</head>
+<body>
+
+  <!-- Header -->
+  <header>
+    <div class="logo">
+      <img src="amazon_logo.png" alt="Amazon Logo" />
+    </div>
+    <div class="site-title">AMAZON</div>
+    <div class="nav-right">
+      <a href="home.html"><button>Home</button></a>
+      <a href="dashboard.html"><button>Dashboard</button></a>
+      <a href="contact.html"><button>Contact</button></a>
+    </div>
+  </header>
+
+  <!-- Confirmation Message -->
+  <div class="confirmation-container">
+    <h1>Order Confirmed!</h1>
+    <p>Your order has been placed successfully.</p>
+    <p>We’ve sent a confirmation to your email.</p>
+    <p>Estimated Delivery: <strong>3–5 Business Days</strong></p>
+    <div class="thank-you">Thank you for shopping with Amazon!</div>
+
+    <div class="return-home">
+      <a href="home.html"><button>Return to Home</button></a>
+    </div>
+  </div>
+
+  <!-- Footer -->
+  <footer>
+    <a href="#">Conditions of Use</a> |
+    <a href="#">Privacy Notice</a> |
+    <a href="#">Help</a><br>
+    <p>© 1996–2025, Amazon.com, Inc. or its affiliates</p>
+  </footer>
+
+</body>
+</html>

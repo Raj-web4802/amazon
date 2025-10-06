@@ -1,0 +1,129 @@
+<?php
+session_start();
+
+$nameErr = $dobErr = $emailErr = $addressErr = $passwordErr = $repasswordErr = "";
+$name = $dob = $email = $address = "";
+
+if ($_SERVER["REQUEST_METHOD"] == "POST") {
+    if (empty($_POST["name"])) {
+        $nameErr = "Name is required";
+    } else {
+        $name = test_input($_POST["name"]);
+        if (strlen($name) < 3) {
+            $nameErr = "Name must be at least 3 characters.";
+        }
+    }
+
+    if (empty($_POST["dob"])) {
+        $dobErr = "Date of Birth is required";
+    } else {
+        $dob = $_POST["dob"];
+    }
+
+    if (empty($_POST["email"])) {
+        $emailErr = "Mobile number or email is required";
+    } else {
+        $email = test_input($_POST["email"]);
+        $isEmail = filter_var($email, FILTER_VALIDATE_EMAIL);
+        $isMobile = preg_match('/^\d{10}$/', $email);
+        if (!$isEmail && !$isMobile) {
+            $emailErr = "Enter a valid email or 10-digit mobile number.";
+        }
+    }
+
+    if (empty($_POST["address"])) {
+        $addressErr = "Address is required";
+    } else {
+        $address = test_input($_POST["address"]);
+        if (strlen($address) < 10) {
+            $addressErr = "Address must be at least 10 characters.";
+        }
+    }
+
+    if (empty($_POST["password"])) {
+        $passwordErr = "Password is required";
+    } else {
+        $password = $_POST["password"];
+        if (!preg_match('/^(?=.*[a-z])(?=.*[A-Z])(?=.*\W).{6,}$/', $password)) {
+            $passwordErr = "Password must have uppercase, lowercase, special char and be 6+ chars";
+        }
+    }
+
+    if (empty($_POST["repassword"])) {
+        $repasswordErr = "Please re-enter your password";
+    } else {
+        $repassword = $_POST["repassword"];
+        if ($password !== $repassword) {
+            $repasswordErr = "Passwords do not match";
+        }
+    }
+
+    if (!$nameErr && !$dobErr && !$emailErr && !$addressErr && !$passwordErr && !$repasswordErr) {
+        $passwordHash = password_hash($password, PASSWORD_DEFAULT);
+
+        echo "<h2>Account created successfully!</h2>";
+        echo "<p>Name: " . htmlspecialchars($name) . "</p>";
+        echo "<p>DOB: " . htmlspecialchars($dob) . "</p>";
+        echo "<p>Email/Mobile: " . htmlspecialchars($email) . "</p>";
+        echo "<p>Address: " . htmlspecialchars($address) . "</p>";
+        exit();
+    }
+}
+
+function test_input($data) {
+    $data = trim($data);
+    $data = stripslashes($data);
+    $data = htmlspecialchars($data);
+    return $data;
+}
+?>
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <title>Amazon - Create Account</title>
+  <style>
+    .error {color: #FF0000;}
+  </style>
+  <script>
+    function validateForm(event) {
+      return true;
+    }
+  </script>
+</head>
+<body>
+
+<div class="signup-box">
+  <h2>Create Account</h2>
+  <form method="POST" action="<?php echo htmlspecialchars($_SERVER["PHP_SELF"]); ?>" onsubmit="return validateForm(event)">
+    <label for="name">Your name</label>
+    <input type="text" id="name" name="name" value="<?php echo htmlspecialchars($name ?? ''); ?>" required>
+    <span class="error"><?php echo $nameErr;?></span>
+
+    <label for="dob">Date of Birth</label>
+    <input type="date" id="dob" name="dob" value="<?php echo htmlspecialchars($dob ?? ''); ?>" required>
+    <span class="error"><?php echo $dobErr;?></span>
+
+    <label for="email">Mobile number or email</label>
+    <input type="text" id="email" name="email" value="<?php echo htmlspecialchars($email ?? ''); ?>" required>
+    <span class="error"><?php echo $emailErr;?></span>
+
+    <label for="address">Address</label>
+    <textarea id="address" name="address" rows="3" required><?php echo htmlspecialchars($address ?? ''); ?></textarea>
+    <span class="error"><?php echo $addressErr;?></span>
+
+    <label for="password">Password</label>
+    <input type="password" id="password" name="password" pattern="(?=.*[a-z])(?=.*[A-Z])(?=.*\W).{6,}" required>
+    <span class="error"><?php echo $passwordErr;?></span>
+
+    <label for="repassword">Re-enter password</label>
+    <input type="password" id="repassword" name="repassword" required>
+    <span class="error"><?php echo $repasswordErr;?></span>
+
+    <input type="submit" value="Continue">
+  </form>
+</div>
+
+</body>
+</html>

@@ -1,0 +1,295 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Amazon - Mobiles</title>
+  <style>
+    * {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+      font-family: Arial, sans-serif;
+    }
+
+    body {
+      background-color: #fff;
+    }
+
+    header {
+      background-color: #000;
+      color: white;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      padding: 10px 20px;
+      flex-wrap: wrap;
+    }
+
+    .logo img {
+      height: 80px;
+    }
+
+    .site-title {
+      font-size: 30px;
+      font-weight: bold;
+    }
+
+    .nav-right {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      flex-wrap: wrap;
+    }
+
+    .nav-right button {
+      padding: 6px 10px;
+      border: none;
+      background-color: #f4f4f4;
+      color: #232f3e;
+      border-radius: 4px;
+      cursor: pointer;
+    }
+
+    .dropdown {
+      position: relative;
+    }
+
+    .dropdown-menu {
+      display: none;
+      position: absolute;
+      background-color: white;
+      border: 1px solid #ccc;
+      border-radius: 4px;
+      margin-top: 5px;
+      width: 160px;
+      z-index: 1000;
+    }
+
+    .dropdown-menu a {
+      display: block;
+      padding: 10px;
+      text-decoration: none;
+      color: #232f3e;
+      border-bottom: 1px solid #eee;
+    }
+
+    .submenu-container {
+      position: relative;
+    }
+
+    .submenu {
+      display: none;
+      position: absolute;
+      left: 160px;
+      top: 0;
+      background-color: white;
+      border: 1px solid #ccc;
+      border-radius: 4px;
+      width: 160px;
+      z-index: 1001;
+    }
+
+    h2 {
+      text-align: center;
+      color: #232f3e;
+      margin: 30px 0 10px;
+    }
+
+    table.product-table {
+      margin: 0 auto 40px;
+      border-collapse: separate;
+      border-spacing: 20px;
+    }
+
+    table.product-table td {
+      border: 1px solid #ccc;
+      padding: 15px;
+      text-align: center;
+      width: 220px;
+      vertical-align: top;
+      height: 100%;
+    }
+
+    .product-box {
+      display: flex;
+      flex-direction: column;
+      height: 100%;
+    }
+
+    .product-box img {
+      width: 200px;
+      height: auto;
+      margin-bottom: 10px;
+    }
+
+    .product-box strong {
+      margin: 10px 0;
+    }
+
+    .product-box .price {
+      margin-bottom: auto;
+    }
+
+    .product-box button {
+      margin-top: 15px;
+      padding: 8px 12px;
+      background-color: #febd69;
+      border: none;
+      border-radius: 4px;
+      cursor: pointer;
+      font-weight: bold;
+      color: #232f3e;
+      width: 100%;
+    }
+
+    .product-box button:hover {
+      background-color: #f3a847;
+    }
+
+    footer {
+      text-align: center;
+      padding: 20px;
+      background-color: #f3f3f3;
+      font-size: 14px;
+    }
+
+    footer a {
+      text-decoration: none;
+      color: #232f3e;
+      margin: 0 10px;
+    }
+
+    /* Responsive: Stack table on small screens */
+    @media (max-width: 768px) {
+      table.product-table {
+        display: flex;
+        flex-direction: column;
+        align-items: center;
+      }
+
+      table.product-table tr {
+        display: flex;
+        flex-direction: column;
+        width: 100%;
+      }
+
+      table.product-table td {
+        width: 90%;
+        margin-bottom: 20px;
+      }
+    }
+  </style>
+</head>
+<body>
+
+  <!-- Header -->
+  <header>
+    <div class="logo">
+      <img src="amazon_logo.png" alt="Amazon Logo" />
+    </div>
+    <div class="site-title">AMAZON</div>
+    <div class="nav-right">
+      <a href="home.html"><button>Home</button></a>
+      <a href="dashboard.html"><button>Dashboard</button></a>
+
+      <!-- List Dropdown -->
+      <div class="dropdown">
+        <button onclick="toggleMenu('list-menu')">List</button>
+        <div id="list-menu" class="dropdown-menu">
+          <a href="mobile.html">Mobiles</a>
+          <a href="accesories.html">Accessories</a>
+          <div class="submenu-container">
+            <a href="#" onclick="toggleMenu('clothes-submenu')">Clothes ▸</a>
+            <div id="clothes-submenu" class="submenu">
+              <a href="clothes-male.html">Men</a>
+              <a href="clothes-female.html">Women</a>
+              <a href="clothes-kids.html">Kids</a>
+            </div>
+          </div>
+          <a href="electronics.html">Electronics</a>
+          <a href="books.html">Books</a>
+        </div>
+      </div>
+
+      <a href="cart.html"><button>Cart</button></a>
+      <a href="review.html"><button>Review</button></a>
+      <a href="contact.html"><button>Contact</button></a>
+    </div>
+  </header>
+
+  <!-- Mobiles Section -->
+  <h2>Mobiles Collection</h2>
+  <table class="product-table">
+    <tr>
+      <td>
+        <div class="product-box">
+          <img src="galaxy.jpg" alt="Samsung Galaxy S25">
+          <strong>Samsung Galaxy S25 ULTRA</strong>
+          <div class="price">₹1,40,000</div>
+          <a href="cart.html"><button>Add to Cart</button></a>
+        </div>
+      </td>
+      <td>
+        <div class="product-box">
+          <img src="Iphone.jpg" alt="iPhone 16 Pro Max">
+          <strong>iPhone 16 Pro Max</strong>
+          <div class="price">₹1,30,000</div>
+          <a href="cart.html"><button>Add to Cart</button></a>
+        </div>
+      </td>
+      <td>
+        <div class="product-box">
+          <img src="Redmi.jpg" alt="Redmi Note 13 Pro">
+          <strong>Redmi Note 13 Pro</strong>
+          <div class="price">₹21,999</div>
+          <a href="cart.html"><button>Add to Cart</button></a>
+        </div>
+      </td>
+    </tr>
+    <tr>
+      <td>
+        <div class="product-box">
+          <img src="oneplus.jpg" alt="OnePlus Nord CE 3">
+          <strong>OnePlus Nord CE 3</strong>
+          <div class="price">₹25,999</div>
+          <a href="cart.html"><button>Add to Cart</button></a>
+        </div>
+      </td>
+      <td>
+        <div class="product-box">
+          <img src="Realme.jpg" alt="Realme Narzo 60 5G">
+          <strong>Realme Narzo 60 5G</strong>
+          <div class="price">₹17,499</div>
+          <a href="cart.html"><button>Add to Cart</button></a>
+        </div>
+      </td>
+      <td>
+        <div class="product-box">
+          <img src="motarola.jpg" alt="Motorola G73">
+          <strong>Motorola G73</strong>
+          <div class="price">₹18,999</div>
+          <a href="cart.html"><button>Add to Cart</button></a>
+        </div>
+      </td>
+    </tr>
+  </table>
+
+  <!-- Footer -->
+  <hr>
+  <footer>
+    <a href="#">Conditions of Use</a> |
+    <a href="#">Privacy Notice</a> |
+    <a href="#">Help</a><br>
+    <p>© 1996–2025, Amazon.com, Inc. or its affiliates</p>
+  </footer>
+
+  <script>
+    function toggleMenu(id) {
+      const menu = document.getElementById(id);
+      menu.style.display = menu.style.display === 'block' ? 'none' : 'block';
+    }
+  </script>
+
+</body>
+</html>

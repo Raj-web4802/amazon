@@ -1,0 +1,235 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <title>Amazon - Reviews</title>
+  <style>
+    * {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+      font-family: Arial, sans-serif;
+    }
+
+    body {
+      background-color: #fff;
+    }
+
+    header {
+      background-color: #000;
+      color: white;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      padding: 10px 20px;
+      flex-wrap: wrap;
+    }
+
+    .logo img {
+      height: 80px;
+    }
+
+    .site-title {
+      font-size: 30px;
+      font-weight: bold;
+    }
+
+    .nav-right {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      flex-wrap: wrap;
+    }
+
+    .nav-right button {
+      padding: 6px 10px;
+      border: none;
+      background-color: #f4f4f4;
+      color: #232f3e;
+      border-radius: 4px;
+      cursor: pointer;
+    }
+
+    .dropdown {
+      position: relative;
+    }
+
+    .dropdown-menu {
+      display: none;
+      position: absolute;
+      background-color: white;
+      border: 1px solid #ccc;
+      border-radius: 4px;
+      margin-top: 5px;
+      width: 160px;
+      z-index: 1000;
+    }
+
+    .dropdown-menu a {
+      display: block;
+      padding: 10px;
+      text-decoration: none;
+      color: #232f3e;
+      border-bottom: 1px solid #eee;
+    }
+
+    .submenu-container {
+      position: relative;
+    }
+
+    .submenu {
+      display: none;
+      position: absolute;
+      left: 160px;
+      top: 0;
+      background-color: white;
+      border: 1px solid #ccc;
+      border-radius: 4px;
+      width: 160px;
+      z-index: 1001;
+    }
+
+    h2 {
+      text-align: center;
+      color: #232f3e;
+      margin: 30px 0 10px;
+    }
+
+    table.review-table {
+      margin: 0 auto 40px;
+      border-collapse: separate;
+      border-spacing: 20px;
+      width: 90%;
+    }
+
+    table.review-table td {
+      border: 1px solid #ccc;
+      padding: 15px;
+      vertical-align: top;
+      background-color: #fafafa;
+    }
+
+    .review-title {
+      font-weight: bold;
+      color: #232f3e;
+      margin-bottom: 5px;
+    }
+
+    .review-rating {
+      color: #f3a847;
+      font-weight: bold;
+    }
+
+    .review-text {
+      margin-top: 10px;
+      color: #333;
+    }
+
+    footer {
+      text-align: center;
+      padding: 20px;
+      background-color: #f3f3f3;
+      font-size: 14px;
+    }
+
+    footer a {
+      text-decoration: none;
+      color: #232f3e;
+      margin: 0 10px;
+    }
+  </style>
+</head>
+<body>
+
+  <!-- Header -->
+  <header>
+    <div class="logo">
+      <img src="amazon_logo.png" alt="Amazon Logo" />
+    </div>
+    <div class="site-title">AMAZON</div>
+    <div class="nav-right">
+      <a href="home.html"><button>Home</button></a>
+      <a href="dashboard.html"><button>Dashboard</button></a>
+
+      <!-- List Dropdown -->
+      <div class="dropdown">
+        <button onclick="toggleMenu('list-menu')">List</button>
+        <div id="list-menu" class="dropdown-menu">
+          <a href="mobile.html">Mobiles</a>
+          <a href="accesories.html">Accessories</a>
+          <div class="submenu-container">
+            <a href="#" onclick="toggleMenu('clothes-submenu')">Clothes ▸</a>
+            <div id="clothes-submenu" class="submenu">
+              <a href="clothes-male.html">Men</a>
+              <a href="clothes-female.html">Women</a>
+              <a href="clothes-kids.html">Kids</a>
+            </div>
+          </div>
+          <a href="electronics.html">Electronics</a>
+          <a href="books.html">Books</a>
+        </div>
+      </div>
+
+      <a href="cart.html"><button>Cart</button></a>
+      <a href="review.html"><button>Review</button></a>
+      <a href="contact.html"><button>Contact</button></a>
+    </div>
+  </header>
+
+  <!-- Reviews Section -->
+  <h2>Customer Reviews</h2>
+  <table class="review-table">
+    <tr>
+      <td>
+        <div class="review-title">Samsung Galaxy S25 ULTRA</div>
+        <div class="review-rating">★★★★★</div>
+        <div class="review-text">Absolutely stunning phone! The camera and battery life are top-notch. Worth every rupee.</div>
+      </td>
+      <td>
+        <div class="review-title">Bluetooth Earbuds</div>
+        <div class="review-rating">★★★★☆</div>
+        <div class="review-text">Great sound quality and battery life. Slightly bulky case but overall excellent value.</div>
+      </td>
+      <td>
+        <div class="review-title">65W Fast Charger</div>
+        <div class="review-rating">★★★★★</div>
+        <div class="review-text">Charges my phone in under 30 minutes. Compact and reliable. Highly recommended!</div>
+      </td>
+    </tr>
+    <tr>
+      <td>
+        <div class="review-title">iPhone 16 Pro Max</div>
+        <div class="review-rating">★★★★★</div>
+        <div class="review-text">Premium feel and performance. The display is gorgeous and the camera is unbeatable.</div>
+      </td>
+      <td>
+        <div class="review-title">Fitness Smartwatch</div>
+        <div class="review-rating">★★★☆☆</div>
+        <div class="review-text">Good features but the strap quality could be better. Decent for the price.</div>
+      </td>
+      <td>
+        <div class="review-title">Shockproof Phone Case</div>
+        <div class="review-rating">★★★★☆</div>
+        <div class="review-text">Protects well and fits perfectly. Looks stylish too. Would buy again.</div>
+      </td>
+    </tr>
+  </table>
+
+  <!-- Footer -->
+  <hr>
+  <footer>
+    <a href="#">Conditions of Use</a> |
+    <a href="#">Privacy Notice</a> |
+    <a href="#">Help</a><br>
+    <p>© 1996–2025, Amazon.com, Inc. or its affiliates</p>
+  </footer>
+
+  <script>
+    function toggleMenu(id) {
+      const menu = document.getElementById(id);
+      menu.style.display = menu.style.display === 'block' ? 'none' : 'block';
+    }
+  </script>
+
+</body>
+</html>
